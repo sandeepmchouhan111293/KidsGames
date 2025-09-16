@@ -97,8 +97,11 @@ class LoginActivity : AppCompatActivity() {
 
         val user = users.find { it["username"] == username && it["password"] == password }
         if (user != null) {
+            // Store current user for dashboard personalization
+            sharedPreferences.edit().putString("current_user", username).apply()
+
             Toast.makeText(this, "Welcome ${user["fullName"]}!", Toast.LENGTH_SHORT).show()
-            navigateToMainActivity()
+            navigateToDashboard()
         } else {
             Toast.makeText(this, "Invalid username or password", Toast.LENGTH_SHORT).show()
         }
@@ -130,8 +133,8 @@ class LoginActivity : AppCompatActivity() {
         return users
     }
 
-    private fun navigateToMainActivity() {
-        val intent = Intent(this, MainActivity::class.java)
+    private fun navigateToDashboard() {
+        val intent = Intent(this, DashboardActivity::class.java)
         startActivity(intent)
         finish()
     }
